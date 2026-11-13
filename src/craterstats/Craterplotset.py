@@ -667,7 +667,7 @@ class Craterplotset:
             if cp.type in ['c-fit', 'd-fit', 'poisson']:
                 cp.calculate_age(self)
                 d = {k: getattr(cp, k, None) for k in
-                      {'name', 'binning', 'range', 'bin_range', 'resurf', 'type', 'source', 'n', 'n_event', 't','a0','n_d'}}
+                      {'name', 'binning', 'range', 'bin_range', 'buffered','resurf', 'type', 'source', 'n', 'n_event', 't','a0','n_d'}}
                 d.update({k: getattr(cp.cratercount, k, None) for k in {'area'} })
                 s+=[d]
 
@@ -683,6 +683,7 @@ class Craterplotset:
                  ('binning', '>10', '', None),
                  ('bin_range' if d['type'] in ('c-fit','d-fit') and d['resurf'] != 1 else 'range', '5', '.2g', ('d_min', 'd_max')),
                  ('type', '>9', '', ('Method',)),
+                 ('buffered', '6', '', None),
                  ('resurf', '6', '', None),
                  ('n', '7', '', None),
                  ('n_event', '9', '', None),
