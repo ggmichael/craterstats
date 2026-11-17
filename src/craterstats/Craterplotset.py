@@ -200,8 +200,8 @@ class Craterplotset:
             'differential': 'Differential crater density, km$^{-3}$',
             'R-plot':       'Relative crater density (R)',
             'Hartmann':     'Craters per $√$2-bin'+(' (equivalent)' if nonroot2 else '')+', km$^{-2}$',
-            'chronology':   'Cumulative crater density N(>'+format(self.ref_diameter,'.0f')+' km), km$^{-2}$',
-            'rate':         'Crater formation rate N(>'+format(self.ref_diameter,'.0f')+' km), km$^{-2}$ Ga$^{-1}$',
+            'chronology':   'Cumulative crater density N(>'+gm.convert_unit(self.ref_diameter,'km')+'), km$^{-2}$',
+            'rate':         'Crater formation rate N(>'+gm.convert_unit(self.ref_diameter,'km')+'), km$^{-2}$ Ga$^{-1}$',
             }[self.presentation]
         
         title = ('\n'.join(self.title.split('|')) if self.title else None)
@@ -490,7 +490,7 @@ class Craterplotset:
             #offset would be better specified in pts (1.5 * fontsize) [for many-decade plots]:
             if self.presentation in ('uncertainty'):
                 text = self.ax.text(.95, .05, txt, transform=self.ax.transAxes, fontsize=self.scaled_pt_size * .7,
-                                    ha='right',linespacing=1.)
+                                    ha='right',linespacing=1.5)
             else:
                 text=self.ax.text(.05, .05, txt, transform=self.ax.transAxes, fontsize=self.scaled_pt_size * .7, linespacing=1.)
             if self.text_halo:
@@ -503,7 +503,7 @@ class Craterplotset:
             t,y=self.cf.getplotdata(linear=True,phi=phi)
 
             if self.ref_diameter != 1.:  # only show legend if not N(1)
-                self.ax.plot(t, y * ref_diam_ratio, label=f'N(>{self.ref_diameter:g} km)',
+                self.ax.plot(t, y * ref_diam_ratio, label=f'N(>{gm.convert_unit(self.ref_diameter,'km')})',
                              lw=1, color=self.palette[0], marker=None)
                 self.ax.plot(t, y, label='N(>1 km)', color=self.grey[0], lw=1, marker=None)
             else:
