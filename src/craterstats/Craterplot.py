@@ -15,7 +15,7 @@ class Craterplot:
     Specify and draw a single overplot: either a crater data series, or an age estimate of one
     """
 
-    def __init__(self,*args,**kwargs):
+    def __init__(self,*args,cc_cache=None, **kwargs):
         self.UpdateSettings({
             'cratercount':None, # if not provided, will create from 'source'
             'source':'',
@@ -36,13 +36,12 @@ class Craterplot:
             'resurf_showall':0,
             'isochron':0,
             'offset_age':[0.,0.],
-            },*args,kwargs)
+            },*args,kwargs,cc_cache=cc_cache)
 
         self.range = self.cratercount.decode_range(self.range,self.binning,self.snap)
 
-    def UpdateSettings(self,*args,**kwargs): #pass either dictionary or keywords
+    def UpdateSettings(self,*args,cc_cache=None): #pass either dictionary or keywords
         a = {k: v for d in args for k, v in d.items()}
-        a.update(**kwargs)
         for k, v in a.items():
             if k in ('offset_age'):
                 v = [float(e) for e in v]
@@ -61,7 +60,12 @@ class Craterplot:
                 v = int(v)
             setattr(self, k, v)
         if not self.cratercount and self.source:
-            self.cratercount = cst.Cratercount(self.source,area_file=self.shp_area)
+            if cc_cache is None:
+                cc_cache={}
+            key = (self.source,self.shp_area)
+            if key not in cc_cache:
+                cc_cache[key] = cst.Cratercount(self.source,area_file=self.shp_area)
+            self.cratercount = cc_cache[key]
         if not self.source and self.cratercount:
             self.source = self.cratercount.filename
         if not self.name and self.source:

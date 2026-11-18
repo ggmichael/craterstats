@@ -239,7 +239,7 @@ def construct_cps_dict(args,c,f):
     return c
 
 
-def construct_plot_dicts(args,plot,cps_dict):
+def construct_plot_dicts(args,plot,cps_dict,cc_cache=None):
     cpl = []
     specified_source = False
     if args.plot is None: return []
@@ -304,7 +304,14 @@ def construct_plot_dicts(args,plot,cps_dict):
             p['source'] = path + p['source']
             if p['shp_area']:
                 p['shp_area'] = path + p['shp_area']
-        p['cratercount'] = cst.Cratercount(p['source'],p['shp_area'])
+
+        if cc_cache is None: # changes will affect calling dict if given (also declare as {})
+            cc_cache = {}
+        key = (p['source'],p['shp_area'])
+        if key not in cc_cache:
+            cc_cache[key] = cst.Cratercount(p['source'],p['shp_area'])  # calc can be long for complex shp files
+        p['cratercount'] = cc_cache[key]
+
         cpl += [p]
     return cpl
 
