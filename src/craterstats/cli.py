@@ -185,6 +185,7 @@ def construct_cps_dict(args,c,f):
                      'mu',
                      'invert',
                      'transparent',
+                     'tight',
                      'text_halo',
                      'style',
                      'xrange', 'yrange',
@@ -209,7 +210,6 @@ def construct_cps_dict(args,c,f):
                 c[k]=set(v)
             elif k in 'measures':
                 c[k]=set(v.split(','))
-
 
 
     cs=next((e for e in f['chronology_system'] if e['name'] == c['chronology_system']), None)
@@ -305,7 +305,7 @@ def construct_plot_dicts(args,plot,cps_dict,cc_cache=None):
             if p['shp_area']:
                 p['shp_area'] = path + p['shp_area']
 
-        if cc_cache is None: # changes will affect calling dict if given (also declare as {})
+        if cc_cache is None: # changes affect calling dict if given. Also speeds overplots of same dataset
             cc_cache = {}
         key = (p['source'],p['shp_area'])
         if key not in cc_cache:

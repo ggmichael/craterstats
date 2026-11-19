@@ -1,5 +1,8 @@
 # History
 
+
+- cache cratercount instances: improve processing time, esp. for GUI
+
 ## 3.7.1
 
 - Fixed legend/label placement after matplotlib update
