@@ -40,8 +40,9 @@ class Craterplot:
 
         self.range = self.cratercount.decode_range(self.range,self.binning,self.snap)
 
-    def UpdateSettings(self,*args,cc_cache=None): #pass either dictionary or keywords
+    def UpdateSettings(self,*args,cc_cache=None,**kwargs): #pass either dictionary or keywords
         a = {k: v for d in args for k, v in d.items()}
+        a.update(**kwargs) # needed for tests
         for k, v in a.items():
             if k in ('offset_age'):
                 v = [float(e) for e in v]
